@@ -13,9 +13,14 @@
   } from "../types";
   import PlatformMeta from "./PlatformMeta.svelte";
   import {
+    startSlotWatch,
+    stopSlotWatch,
+    isWatchingSlot,
+    getSlotWatches,
+  } from "../stores/slot-watch.svelte";
+  import {
     createInstance,
     getAuth,
-    fetchInstance,
     fetchFavoriteGroups,
     fetchFavorites,
     addApiFavorite,
@@ -140,27 +145,27 @@
   let inviteState = $state<InviteState>("idle");
   const inviteLocation = $derived(group?.location ?? "");
 
-  // Watch for an open slot when the instance is full
-  const WATCH_POLL_INTERVAL_MS = 5000;
-  const WATCH_MAX_CONSECUTIVE_ERRORS = 12;
-  let watchingForSlot = $state(false);
-  let watchedInstance = $state<InstanceData | null>(null);
-  let watchTimer: ReturnType<typeof setTimeout> | null = null;
-  let watchErrorCount = 0;
-
-  const displayInstance = $derived(watchedInstance ?? group?.instance ?? null);
+  // Watching lives in the slot-watch store so it continues after the dialog closes
+  const slotWatches = getSlotWatches();
+  const watchingForSlot = $derived(isWatchingSlot(inviteLocation));
+  const activeWatch = $derived(
+    slotWatches.list.find((w) => w.location === inviteLocation) ?? null,
+  );
+  const displayInstance = $derived(
+    activeWatch && group?.instance
+      ? {
+          ...group.instance,
+          userCount: activeWatch.userCount,
+          capacity: activeWatch.capacity,
+        }
+      : (group?.instance ?? null),
+  );
   const isInstanceFull = $derived(
     displayInstance !== null &&
       displayInstance.capacity > 0 &&
       displayInstance.userCount >= displayInstance.capacity,
   );
 
-  $effect(() => {
-    void group?.location;
-    stopWatchingForSlot();
-    watchedInstance = null;
-    return () => stopWatchingForSlot();
-  });
   const requiresOwnerId = $derived(createType !== "public");
   const createDisabled = $derived(
     createLoading ||
@@ -297,52 +302,18 @@
     }
   }
 
-  function stopWatchingForSlot() {
-    if (watchTimer !== null) {
-      clearTimeout(watchTimer);
-      watchTimer = null;
-    }
-    watchErrorCount = 0;
-    watchingForSlot = false;
-  }
-
-  async function pollInstanceForSlot() {
-    if (!watchingForSlot || !inviteLocation) return;
-
-    try {
-      const instance = await fetchInstance(inviteLocation);
-      if (!watchingForSlot) return;
-      watchErrorCount = 0;
-      watchedInstance = instance;
-
-      if (instance.userCount < instance.capacity) {
-        stopWatchingForSlot();
-        await handleInviteInstance();
-        return;
-      }
-    } catch {
-      watchErrorCount += 1;
-      if (watchErrorCount >= WATCH_MAX_CONSECUTIVE_ERRORS) {
-        stopWatchingForSlot();
-        return;
-      }
-    }
-
-    if (watchingForSlot) {
-      watchTimer = setTimeout(() => {
-        void pollInstanceForSlot();
-      }, WATCH_POLL_INTERVAL_MS);
-    }
-  }
-
   function toggleWatchForSlot() {
     if (watchingForSlot) {
-      stopWatchingForSlot();
+      stopSlotWatch(inviteLocation);
       return;
     }
-    if (!inviteLocation || !isInstanceFull) return;
-    watchingForSlot = true;
-    void pollInstanceForSlot();
+    if (!inviteLocation || !isInstanceFull || !displayInstance) return;
+    startSlotWatch({
+      location: inviteLocation,
+      worldName: world?.name ?? "",
+      userCount: displayInstance.userCount,
+      capacity: displayInstance.capacity,
+    });
   }
 
   async function handleCreateInstance() {
