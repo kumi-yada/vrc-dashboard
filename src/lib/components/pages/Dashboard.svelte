@@ -24,10 +24,8 @@
   }
 
   function refreshActiveTab() {
+    // Only the friends tab auto-refreshes on focus; other tabs keep their data.
     if (activeTab === "friends") friendsRefreshToken += 1;
-    else if (activeTab === "worlds") worldsRefreshToken += 1;
-    else if (activeTab === "recent") recentRefreshToken += 1;
-    else if (activeTab === "avatars") avatarsRefreshToken += 1;
   }
 
   async function refreshDashboardData(): Promise<void> {
