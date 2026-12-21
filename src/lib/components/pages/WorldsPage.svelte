@@ -149,9 +149,22 @@
     }
   }
 
-  const PREDEFINED_TAGS: { tag: string; labelKey: "worlds.preset.labs" | "worlds.preset.game" }[] = [
+  const PREDEFINED_TAGS: {
+    tag: string;
+    labelKey:
+      | "worlds.preset.labs"
+      | "worlds.preset.game"
+      | "worlds.preset.ai_code"
+      | "worlds.preset.ai_assets"
+      | "worlds.preset.ai_other"
+      | "worlds.preset.no_ai";
+  }[] = [
     { tag: "system_labs", labelKey: "worlds.preset.labs" },
     { tag: "author_tag_game", labelKey: "worlds.preset.game" },
+    { tag: "ai_code", labelKey: "worlds.preset.ai_code" },
+    { tag: "ai_assets", labelKey: "worlds.preset.ai_assets" },
+    { tag: "ai_other", labelKey: "worlds.preset.ai_other" },
+    { tag: "no_ai", labelKey: "worlds.preset.no_ai" },
   ];
 
   let presetOpen = $state(false);
