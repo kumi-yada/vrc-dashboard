@@ -12,6 +12,7 @@
   import Icon from "@iconify/svelte";
   import { invoke } from "@tauri-apps/api/core";
 
+  import { isWatchingSlot, stopSlotWatch } from "../stores/slot-watch.svelte";
   import PlatformMeta from "./PlatformMeta.svelte";
 
   function getSupportedPlatforms(group: InstanceGroup): SupportedPlatform[] {
@@ -52,6 +53,8 @@
   function handleWorldOpen() {
     onWorldOpen(group);
   }
+
+  const watching = $derived(isWatchingSlot(group.location));
 
   type InviteState = "idle" | "loading" | "success" | "error";
   let inviteState = $state<InviteState>("idle");
@@ -98,6 +101,27 @@
         {:else}
           <Icon icon="mdi:email-arrow-right-outline" width={12} />
         {/if}
+      </span>
+    {/if}
+    {#if watching}
+      <span
+        class="watch-badge"
+        role="button"
+        tabindex="0"
+        title={t("invite.watchSlotStop")}
+        onclick={(e) => {
+          e.stopPropagation();
+          stopSlotWatch(group.location);
+        }}
+        onkeydown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.stopPropagation();
+            stopSlotWatch(group.location);
+          }
+        }}
+      >
+        <Icon icon="mdi:bell-ring" width={12} />
+        <Icon icon="mdi:close" width={12} />
       </span>
     {/if}
     {#if thumbnailUrl}
@@ -269,6 +293,25 @@
 
   .invite-btn:hover {
     color: #fff;
+  }
+
+  .watch-badge {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.2rem 0.35rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.72);
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .watch-badge:hover {
+    color: #ff6b6b;
   }
 
   .invite-btn--success {

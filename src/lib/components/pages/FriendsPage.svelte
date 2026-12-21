@@ -15,6 +15,7 @@
   import ActiveCard from "../ActiveCard.svelte";
   import UserMenuDialog from "../UserMenuDialog.svelte";
   import WorldDialog from "../WorldDialog.svelte";
+  import { getSlotWatches, stopSlotWatch } from "../../stores/slot-watch.svelte";
   import UserAvatar from "../UserAvatar.svelte";
 
   interface Props {
@@ -26,6 +27,7 @@
 
   const friends = getFriendsStore();
   const auth = getAuth();
+  const slotWatches = getSlotWatches();
   let lastRefreshToken = -1;
 
   // Offline tab toggle state
@@ -226,6 +228,26 @@
         </div>
       {/if}
     {:else}
+      <!-- Instances being watched for an open slot -->
+      {#if slotWatches.list.length > 0}
+        <div class="watch-strip" aria-label={t("invite.watchActiveTitle")}>
+          {#each slotWatches.list as w (w.location)}
+            <div class="watch-chip">
+              <Icon icon="mdi:bell-ring" width={14} />
+              <span class="watch-name">{w.worldName || w.location}</span>
+              <span class="watch-count">{w.userCount}/{w.capacity}</span>
+              <button
+                type="button"
+                class="watch-clear"
+                title={t("invite.watchClear")}
+                onclick={() => stopSlotWatch(w.location)}
+              >
+                <Icon icon="mdi:close" width={14} />
+              </button>
+            </div>
+          {/each}
+        </div>
+      {/if}
       <!-- Instance/friends cards grid -->
       {#if friends.loading && friends.instanceGroups.length === 0}
         <div class="loading-state">
@@ -302,6 +324,49 @@
 {/if}
 
 <style>
+  .watch-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .watch-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--accent);
+    font-size: 0.8rem;
+    max-width: 100%;
+  }
+
+  .watch-name {
+    color: var(--text-primary, #fff);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 14rem;
+  }
+
+  .watch-count {
+    color: var(--text-secondary);
+  }
+
+  .watch-clear {
+    display: flex;
+    padding: 0.15rem;
+    border-radius: 999px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .watch-clear:hover {
+    color: #ff6b6b;
+  }
+
   .friends-page {
     display: flex;
     flex-direction: column;
