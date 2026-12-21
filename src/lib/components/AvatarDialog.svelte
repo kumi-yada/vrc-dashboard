@@ -641,7 +641,7 @@
 
   .retry-btn {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     padding: 0.4rem 1rem;
     border-radius: 6px;
     font-size: 0.85rem;

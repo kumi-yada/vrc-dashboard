@@ -58,6 +58,7 @@
 
   const auth = getAuth();
   const uiScale = getUiScale();
+  const themeStore = getTheme();
   const i18n = getI18n();
 
   const DATE_FNS_LOCALES: Record<string, DateFnsLocale | undefined> = {
@@ -395,6 +396,34 @@
 
         <div class="scale-panel language-panel">
           <div class="scale-panel-header">
+            <h3>{t("settings.theme")}</h3>
+          </div>
+          <div
+            class="language-options"
+            role="radiogroup"
+            aria-label={t("settings.theme")}
+          >
+            {#each THEMES as option (option)}
+              <button
+                class="language-option"
+                class:active={themeStore.theme === option}
+                type="button"
+                role="radio"
+                aria-checked={themeStore.theme === option}
+                onclick={() => setTheme(option)}
+              >
+                <span
+                  class="theme-swatch"
+                  style:background={THEME_SWATCHES[option]}
+                ></span>
+                {t(`settings.theme.${option}`)}
+              </button>
+            {/each}
+          </div>
+        </div>
+
+        <div class="scale-panel language-panel">
+          <div class="scale-panel-header">
             <h3>{t("settings.language")}</h3>
           </div>
           <div
@@ -552,7 +581,7 @@
 
   .boop-btn:hover:not(:disabled) {
     color: var(--accent);
-    background: rgba(76, 175, 80, 0.12);
+    background: rgba(var(--accent-rgb), 0.12);
   }
 
   .dialog-state {
@@ -586,7 +615,7 @@
     padding: 1.25rem 1.25rem 1rem;
     background: linear-gradient(
       135deg,
-      rgba(76, 175, 80, 0.18),
+      rgba(var(--accent-rgb), 0.18),
       rgba(36, 52, 71, 0)
     );
   }
@@ -607,9 +636,9 @@
   }
 
   .popup-avatar-wrap:focus-visible {
-    outline: 2px solid rgba(76, 175, 80, 0.75);
+    outline: 2px solid rgba(var(--accent-rgb), 0.75);
     outline-offset: 3px;
-    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.18);
+    box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18);
   }
 
   .popup-avatar-wrap :global(.user-avatar) {
@@ -824,6 +853,14 @@
     flex-wrap: wrap;
   }
 
+  .theme-swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--text-muted);
+    flex-shrink: 0;
+  }
+
   .language-option {
     display: inline-flex;
     align-items: center;
@@ -843,8 +880,8 @@
 
   .language-option.active {
     color: var(--accent);
-    border-color: rgba(76, 175, 80, 0.5);
-    background: rgba(76, 175, 80, 0.12);
+    border-color: rgba(var(--accent-rgb), 0.5);
+    background: rgba(var(--accent-rgb), 0.12);
   }
 
   .popup-footer {

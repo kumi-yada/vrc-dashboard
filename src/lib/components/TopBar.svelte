@@ -887,7 +887,7 @@
 
   .tab.active {
     color: var(--text-primary);
-    background: rgba(76, 175, 80, 0.15);
+    background: rgba(var(--accent-rgb), 0.15);
   }
 
   @media (max-width: 560px) {
@@ -1171,7 +1171,7 @@
   }
 
   .notification-link-btn {
-    border: 1px solid rgba(76, 175, 80, 0.45);
+    border: 1px solid rgba(var(--accent-rgb), 0.45);
     border-radius: 6px;
     color: var(--accent);
     padding: 0.2rem 0.45rem;
@@ -1181,6 +1181,6 @@
 
   .notification-link-btn:hover {
     color: var(--text-primary);
-    background: rgba(76, 175, 80, 0.14);
+    background: rgba(var(--accent-rgb), 0.14);
   }
 </style>

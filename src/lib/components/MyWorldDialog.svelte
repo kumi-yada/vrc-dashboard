@@ -445,7 +445,7 @@
   }
 
   .copy-btn.copied {
-    color: #4caf50;
+    color: var(--accent);
   }
 
   .description {
@@ -534,8 +534,8 @@
 
   .tag-platform {
     color: #81c784;
-    background: rgba(76, 175, 80, 0.12);
-    border-color: rgba(76, 175, 80, 0.35);
+    background: rgba(var(--accent-rgb), 0.12);
+    border-color: rgba(var(--accent-rgb), 0.35);
   }
 
   .tag-feature {

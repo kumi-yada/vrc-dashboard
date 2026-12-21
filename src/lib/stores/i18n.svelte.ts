@@ -105,6 +105,14 @@ const en = {
   "settings.scaleNote":
     "Your display's own scaling is handled by the system. This only adjusts the app on top of it.",
   "settings.language": "Language",
+  "settings.theme": "Theme",
+  "settings.theme.green": "Green",
+  "settings.theme.blue": "Blue",
+  "settings.theme.orange": "Orange",
+  "settings.theme.red": "Red",
+  "settings.theme.yellow": "Yellow",
+  "settings.theme.black": "Black",
+  "settings.theme.white": "White",
   "settings.signOut": "Sign Out",
 
   // Friends page
@@ -479,6 +487,14 @@ const ja: Messages = {
   "settings.scaleNote":
     "ディスプレイ自体のスケーリングはシステムが処理します。これはその上でアプリだけを調整します。",
   "settings.language": "言語",
+  "settings.theme": "テーマ",
+  "settings.theme.green": "グリーン",
+  "settings.theme.blue": "ブルー",
+  "settings.theme.orange": "オレンジ",
+  "settings.theme.red": "レッド",
+  "settings.theme.yellow": "イエロー",
+  "settings.theme.black": "ブラック",
+  "settings.theme.white": "ホワイト",
   "settings.signOut": "サインアウト",
 
   // Friends page
@@ -845,6 +861,14 @@ const zh: Messages = {
   "settings.scalePercent": "缩放 {percent}%",
   "settings.scaleNote": "显示器自身的缩放由系统处理，此设置仅在此基础上调整应用界面。",
   "settings.language": "语言",
+  "settings.theme": "主题",
+  "settings.theme.green": "绿色",
+  "settings.theme.blue": "蓝色",
+  "settings.theme.orange": "橙色",
+  "settings.theme.red": "红色",
+  "settings.theme.yellow": "黄色",
+  "settings.theme.black": "黑色",
+  "settings.theme.white": "白色",
   "settings.signOut": "退出登录",
 
   // Friends page

@@ -353,8 +353,8 @@
 
   .boop-tab.active {
     color: var(--accent);
-    border-color: rgba(76, 175, 80, 0.5);
-    background: rgba(76, 175, 80, 0.12);
+    border-color: rgba(var(--accent-rgb), 0.5);
+    background: rgba(var(--accent-rgb), 0.12);
   }
 
   .boop-content {
@@ -402,8 +402,8 @@
 
   .picker-item.selected {
     color: var(--accent);
-    border-color: rgba(76, 175, 80, 0.6);
-    background: rgba(76, 175, 80, 0.14);
+    border-color: rgba(var(--accent-rgb), 0.6);
+    background: rgba(var(--accent-rgb), 0.14);
   }
 
   .picker-img {
@@ -456,7 +456,7 @@
     border-radius: 10px;
     font-size: 0.88rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--on-accent);
     background: var(--accent);
     transition: background 0.15s;
   }

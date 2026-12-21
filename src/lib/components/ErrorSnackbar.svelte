@@ -79,7 +79,7 @@
   }
 
   .snackbar.success {
-    border-color: rgba(76, 175, 80, 0.55);
+    border-color: rgba(var(--accent-rgb), 0.55);
   }
 
   .snackbar-body {

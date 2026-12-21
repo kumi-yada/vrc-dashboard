@@ -215,7 +215,7 @@
 
   .login-btn {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-radius: 8px;
     padding: 0.75rem;
     min-height: var(--ui-input-min-height);

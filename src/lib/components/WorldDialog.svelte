@@ -1086,7 +1086,7 @@
     border-radius: 8px;
     border: none;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 0.82rem;
     font-weight: 600;
     transition: background 0.15s;
@@ -1210,7 +1210,7 @@
     height: 30px;
     border-radius: 7px;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     flex-shrink: 0;
     transition: background 0.15s;
   }
@@ -1243,7 +1243,7 @@
   }
 
   .hero:focus-visible {
-    outline: 2px solid rgba(76, 175, 80, 0.75);
+    outline: 2px solid rgba(var(--accent-rgb), 0.75);
     outline-offset: -2px;
   }
 
@@ -1408,8 +1408,8 @@
 
   .tag-platform {
     color: #81c784;
-    background: rgba(76, 175, 80, 0.12);
-    border: 1px solid rgba(76, 175, 80, 0.35);
+    background: rgba(var(--accent-rgb), 0.12);
+    border: 1px solid rgba(var(--accent-rgb), 0.35);
   }
 
   .tag-feature {

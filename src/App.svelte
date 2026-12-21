@@ -4,6 +4,7 @@
   import Dashboard from "./lib/components/pages/Dashboard.svelte";
   import ErrorSnackbar from "./lib/components/ErrorSnackbar.svelte";
   import { getAuth, restoreSession } from "./lib/stores/auth.svelte";
+  import { initializeTheme } from "./lib/stores/theme.svelte";
   import { initializeUiScale } from "./lib/stores/ui-scale.svelte";
   import { initBackButton } from "./lib/stores/back-button.svelte";
   import { t } from "./lib/stores/i18n.svelte";
@@ -12,6 +13,7 @@
   const auth = getAuth();
 
   onMount(() => {
+    initializeTheme();
     initializeUiScale();
     initBackButton();
   });

@@ -273,8 +273,8 @@
 
   .url-input:focus {
     outline: none;
-    border-color: rgba(76, 175, 80, 0.6);
-    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+    border-color: rgba(var(--accent-rgb), 0.6);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
   }
 
   .url-input:disabled {
@@ -305,8 +305,8 @@
     gap: 0.5rem;
     width: 100%;
     padding: 0.75rem;
-    background: rgba(76, 175, 80, 0.15);
-    border: 1px solid rgba(76, 175, 80, 0.3);
+    background: rgba(var(--accent-rgb), 0.15);
+    border: 1px solid rgba(var(--accent-rgb), 0.3);
     border-radius: 8px;
     font-size: 0.88rem;
     font-weight: 600;
@@ -315,8 +315,8 @@
   }
 
   .resolve-btn:hover:enabled {
-    background: rgba(76, 175, 80, 0.25);
-    border-color: rgba(76, 175, 80, 0.5);
+    background: rgba(var(--accent-rgb), 0.25);
+    border-color: rgba(var(--accent-rgb), 0.5);
   }
 
   .resolve-btn:disabled {
