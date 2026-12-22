@@ -17,6 +17,12 @@
     setLocale,
     t,
   } from "../stores/i18n.svelte";
+  import {
+    THEMES,
+    THEME_SWATCHES,
+    getTheme,
+    setTheme,
+  } from "../stores/theme.svelte";
   import type { UserProfile } from "../types";
   import { isAndroid, isDesktop } from "../utils/platform";
   import { registerBackHandler } from "../stores/back-button.svelte";
