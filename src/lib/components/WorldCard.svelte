@@ -11,9 +11,10 @@
   interface Props {
     world: WorldData;
     onWorldOpen: (world: WorldData) => void;
+    onRemove?: (world: WorldData) => void;
   }
 
-  let { world, onWorldOpen }: Props = $props();
+  let { world, onWorldOpen, onRemove }: Props = $props();
 
   const imageUrl = $derived(
     world.thumbnailImageUrl ?? world.imageUrl ?? "",
@@ -33,6 +34,20 @@
   );
 </script>
 
+{#if world.unavailable}
+  <div class="world-card unavailable">
+    <div class="thumbnail-wrapper"><div class="thumbnail placeholder"></div></div>
+    <div class="info">
+      <span class="name">{t("card.worldUnavailable")}</span>
+      <span class="author">{world.id}</span>
+    </div>
+    {#if onRemove}
+      <button class="remove-btn" type="button" title={t("card.removeFromFavorites")} onclick={() => onRemove(world)}>
+        <Icon icon="mdi:delete-outline" width={16} />
+      </button>
+    {/if}
+  </div>
+{:else}
 <button
   class="world-card"
   type="button"
@@ -75,6 +90,7 @@
     </div>
   {/if}
 </button>
+{/if}
 
 <style>
   .world-card {
@@ -173,5 +189,29 @@
     align-items: center;
     justify-content: center;
     color: var(--text-secondary);
+  }
+
+  .world-card.unavailable {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  .world-card.unavailable:hover {
+    transform: none;
+    background: var(--bg-card);
+  }
+
+  .remove-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    padding: 0.35rem;
+    border-radius: 6px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .remove-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
   }
 </style>

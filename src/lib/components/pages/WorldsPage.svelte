@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from "@iconify/svelte";
-  import { searchWorlds, fetchWorld, fetchFavoriteGroups, fetchFavorites } from "../../stores/auth.svelte";
-  import { getFavorites } from "../../stores/favorites.svelte";
+  import { searchWorlds, removeApiFavorite, fetchWorld, fetchFavoriteGroups, fetchFavorites } from "../../stores/auth.svelte";
+  import { getFavorites, toggleWorldInGroup } from "../../stores/favorites.svelte";
   import { t, tp } from "../../stores/i18n.svelte";
   import { registerBackHandler } from "../../stores/back-button.svelte";
   import { isAndroid } from "../../utils/platform";
@@ -117,7 +117,27 @@
           return;
         }
         const ids = worldIds.slice(currentOffset, currentOffset + PAGE_SIZE);
-        const results = await Promise.all(ids.map((id) => fetchWorld(id)));
+        const results = await Promise.all(
+          ids.map((id) =>
+            fetchWorld(id).catch((e): WorldData => {
+              const msg = e instanceof Error ? e.message : String(e);
+              if (!/404|not found/i.test(msg)) throw e;
+              return {
+                id,
+                name: id,
+                description: "",
+                authorName: "",
+                capacity: 0,
+                recommendedCapacity: 0,
+                imageUrl: "",
+                thumbnailImageUrl: "",
+                favorites: 0,
+                visits: 0,
+                unavailable: true,
+              };
+            }),
+          ),
+        );
         if (gen !== loadGeneration) return;
         worlds = reset ? results : [...worlds, ...results];
         offset = currentOffset + results.length;
@@ -146,6 +166,27 @@
         loading = false;
         loadingMore = false;
       }
+    }
+  }
+
+  async function removeUnavailable(world: WorldData) {
+    const item = dropdownItems.find((i) => i.id === favoriteFilter);
+    if (!item) return;
+    try {
+      if (item.type === 'local') {
+        toggleWorldInGroup(item.id, world.id);
+      } else {
+        await removeApiFavorite(world.id);
+        const tag = item.tag ?? item.name;
+        apiWorldIdsCache = {
+          ...apiWorldIdsCache,
+          [tag]: (apiWorldIdsCache[tag] ?? []).filter((id) => id !== world.id),
+        };
+      }
+      worlds = worlds.filter((w) => w.id !== world.id);
+      offset = Math.max(0, offset - 1);
+    } catch (e) {
+      error = e instanceof Error ? e.message : String(e);
     }
   }
 
@@ -619,7 +660,7 @@
     {:else}
       <div class="worlds-grid">
         {#each worlds as world (world.id)}
-          <WorldCard {world} onWorldOpen={handleWorldOpen} />
+          <WorldCard {world} onWorldOpen={handleWorldOpen} onRemove={removeUnavailable} />
         {/each}
       </div>
 

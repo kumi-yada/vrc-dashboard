@@ -78,6 +78,8 @@ export interface WorldData {
   tags?: string[];
   slimInstances?: WorldSlimInstance[];
   unityPackages?: WorldUnityPackage[];
+  /** Set client-side when the world no longer exists (404). */
+  unavailable?: boolean;
 }
 
 export interface WorldSlimInstance {
