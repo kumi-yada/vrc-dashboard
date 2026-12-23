@@ -208,14 +208,14 @@
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 0.5rem 0.65rem;
+    padding: 0.4rem 0.5rem;
     background: linear-gradient(transparent, rgba(6, 10, 20, 0.92));
     z-index: 1;
   }
 
   .world-name {
     display: block;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: #fff;
     white-space: nowrap;
