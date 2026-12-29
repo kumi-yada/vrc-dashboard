@@ -923,6 +923,43 @@
     gap: 0.5rem;
   }
 
+  @media (max-width: 700px) {
+    .subheader {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .search {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .search-wrapper {
+      flex: 1 1 100%;
+      max-width: none;
+    }
+
+    .tag-input {
+      min-width: 100px;
+    }
+
+    .controls {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .count {
+      margin-left: auto;
+    }
+
+    .preset-panel {
+      right: auto;
+      left: 0;
+      max-width: calc(100vw - 2rem);
+    }
+  }
+
   @media (max-width: 560px) {
     .worlds-grid {
       grid-template-columns: minmax(240px, 1fr);
