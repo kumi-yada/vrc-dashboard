@@ -484,7 +484,12 @@
           title={t("worlds.sortBy")}
           onclick={() => (sortOpen = !sortOpen)}
         >
-          <Icon icon="mdi:sort" width={18} />
+          <Icon
+            icon={order === "descending"
+              ? "mdi:sort-descending"
+              : "mdi:sort-ascending"}
+            width={18}
+          />
           <span class="sort-label">{t(`sort.${sortField}`)}</span>
           <Icon icon="mdi:chevron-down" width={13} class="chevron" />
         </button>
@@ -509,24 +514,29 @@
                 {t(`sort.${field}`)}
               </button>
             {/each}
+            <div class="fav-filter-separator"></div>
+            {#each ["descending", "ascending"] as dir (dir)}
+              <button
+                type="button"
+                class="preset-item"
+                class:active={order === dir}
+                onclick={() => {
+                  order = dir as "ascending" | "descending";
+                  sortOpen = false;
+                }}
+              >
+                <Icon
+                  icon={dir === "descending"
+                    ? "mdi:sort-descending"
+                    : "mdi:sort-ascending"}
+                  width={14}
+                />
+                {dir === "descending" ? t("worlds.orderDesc") : t("worlds.orderAsc")}
+              </button>
+            {/each}
           </div>
         {/if}
       </div>
-      <button
-        type="button"
-        class="order-btn"
-        title={order === "descending" ? t("worlds.orderDesc") : t("worlds.orderAsc")}
-        onclick={() => {
-          order = order === "descending" ? "ascending" : "descending";
-        }}
-      >
-        <Icon
-          icon={order === "descending"
-            ? "mdi:sort-descending"
-            : "mdi:sort-ascending"}
-          width={18}
-        />
-      </button>
     </div>
     <div class="controls">
       <div class="preset-dropdown" use:clickOutsideFavFilter>
@@ -812,28 +822,6 @@
     text-transform: capitalize;
   }
 
-  .order-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 0.6rem;
-    border-radius: 8px;
-    background: var(--bg-input);
-    border: 1px solid var(--border);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition:
-      border-color 0.15s,
-      color 0.15s;
-    height: 38px;
-    flex-shrink: 0;
-  }
-
-  .order-btn:hover {
-    border-color: var(--accent);
-    color: var(--text-primary);
-  }
-
   .preset-panel {
     position: absolute;
     top: calc(100% + 4px);
@@ -940,8 +928,20 @@
       max-width: none;
     }
 
+    .search-wrapper:not(.has-tags) {
+      flex-wrap: nowrap;
+    }
+
     .tag-input {
-      min-width: 100px;
+      min-width: 0;
+    }
+
+    .sort-label {
+      display: none;
+    }
+
+    .preset-btn :global(.chevron) {
+      display: none;
     }
 
     .controls {
