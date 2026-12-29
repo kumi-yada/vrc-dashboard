@@ -913,30 +913,28 @@
 
   @media (max-width: 700px) {
     .subheader {
-      flex-direction: column;
-      align-items: stretch;
       gap: 0.5rem;
+      padding: 0.5rem;
     }
 
     .search {
-      flex-wrap: wrap;
       gap: 0.5rem;
-    }
-
-    .search-wrapper {
-      flex: 1 1 100%;
-      max-width: none;
-    }
-
-    .search-wrapper:not(.has-tags) {
-      flex-wrap: nowrap;
-    }
-
-    .tag-input {
       min-width: 0;
     }
 
-    .sort-label {
+    .search-wrapper {
+      flex: 1 1 0;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .tag-input {
+      min-width: 60px;
+    }
+
+    .sort-label,
+    .count {
       display: none;
     }
 
@@ -945,18 +943,13 @@
     }
 
     .controls {
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.25rem;
     }
 
-    .count {
-      margin-left: auto;
-    }
-
-    .preset-panel {
+    .search .preset-panel {
       right: auto;
-      left: 0;
-      max-width: calc(100vw - 2rem);
+      left: auto;
+      max-width: calc(100vw - 1rem);
     }
   }
 
