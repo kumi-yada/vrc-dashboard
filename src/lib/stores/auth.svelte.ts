@@ -313,6 +313,10 @@ export async function fetchFileAnalysis(
   return invoke<FileVersionAnalysis>("get_file_analysis", { fileId, versionNumber });
 }
 
+export async function resolveAssetUrl(url: string): Promise<string> {
+  return invoke<string>("resolve_asset_url", { url });
+}
+
 export async function fetchInventory(types?: string): Promise<InventoryItem[]> {
   return invoke<InventoryItem[]>("get_inventory", { types: types ?? null });
 }

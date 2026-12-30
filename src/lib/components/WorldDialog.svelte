@@ -25,6 +25,7 @@
     fetchFavorites,
     addApiFavorite,
     removeApiFavorite,
+    resolveAssetUrl,
   } from "../stores/auth.svelte";
   import { parseInstanceId, visibilityLabel, regionLabel } from "../utils/instance";
   import { getI18n, t, tp } from "../stores/i18n.svelte";
@@ -86,6 +87,13 @@
       return url ? [{ platform, url }] : [];
     }),
   );
+  async function copyAssetUrl(url: string) {
+    try {
+      await navigator.clipboard.writeText(await resolveAssetUrl(url));
+    } catch (e) {
+      console.error("Failed to resolve asset URL", e);
+    }
+  }
   const publishedDate = $derived(
     formatDate(
       world?.publicationDate && world?.publicationDate !== "none"
@@ -459,7 +467,7 @@
           <button
             class="copy-id-btn"
             title={t("world.copyAssetUrl", { platform: asset.platform })}
-            onclick={() => navigator.clipboard.writeText(asset.url)}
+            onclick={() => copyAssetUrl(asset.url)}
             type="button"
           >
             <Icon

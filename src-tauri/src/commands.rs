@@ -1099,3 +1099,40 @@ pub async fn create_instance(
 
     resp.json::<Value>().await.map_err(|e| e.to_string())
 }
+
+/// Resolves an authenticated VRChat asset URL to the pre-signed CDN URL it redirects to,
+/// which can be opened in a browser without credentials.
+#[tauri::command]
+pub async fn resolve_asset_url(
+    state: State<'_, AuthState>,
+    url: String,
+) -> Result<String, String> {
+    if !url.starts_with("https://api.vrchat.cloud/") {
+        return Err("Unsupported asset URL".to_string());
+    }
+    let token = {
+        let auth = state.0.lock().map_err(|e| e.to_string())?;
+        auth.clone()
+            .ok_or_else(|| "Not authenticated".to_string())?
+    };
+
+    let client = reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .map_err(|e| e.to_string())?;
+    let resp = client
+        .get(&url)
+        .headers(build_headers(&token))
+        .send()
+        .await
+        .map_err(|e| e.to_string())?;
+
+    let status = resp.status();
+    if status.is_redirection() {
+        if let Some(loc) = resp.headers().get(reqwest::header::LOCATION) {
+            return loc.to_str().map(|s| s.to_string()).map_err(|e| e.to_string());
+        }
+    }
+    let body = resp.text().await.unwrap_or_default();
+    Err(format!("API error: {}", status_detail(status, &body)))
+}
