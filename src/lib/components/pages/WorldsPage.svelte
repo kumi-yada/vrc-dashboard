@@ -331,11 +331,37 @@
     }
   }
 
+  const WORLD_ID_RE = /wrld_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+
+  function extractWorldId(input: string): string | null {
+    return input.match(WORLD_ID_RE)?.[0].toLowerCase() ?? null;
+  }
+
+  function placeholderWorld(id: string): WorldData {
+    return {
+      id,
+      name: id,
+      description: "",
+      authorName: "",
+      capacity: 0,
+      recommendedCapacity: 0,
+      imageUrl: "",
+      thumbnailImageUrl: "",
+      favorites: 0,
+      visits: 0,
+    };
+  }
+
   function handleTagKeydown(event: KeyboardEvent) {
     if (event.key === "Enter") {
       event.preventDefault();
       const trimmed = tagInput.trim();
-      if (trimmed) addTag(trimmed);
+      const worldId = extractWorldId(trimmed);
+      if (worldId) {
+        void handleWorldOpen(placeholderWorld(worldId));
+      } else if (trimmed) {
+        addTag(trimmed);
+      }
       tagInput = "";
     } else if (
       event.key === "Backspace" &&

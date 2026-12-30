@@ -129,7 +129,7 @@ const en = {
   "group.friendOther": "{count} friends",
 
   // Worlds page
-  "worlds.tagPlaceholder": "Type a tag and press Enter",
+  "worlds.tagPlaceholder": "Type a tag or paste a world ID and press Enter",
   "worlds.tagPlaceholderMore": "Add another tag…",
   "worlds.removeTag": "Remove tag {tag}",
   "worlds.addPresets": "Add predefined tags",
@@ -520,7 +520,7 @@ const ja: Messages = {
   "group.friendOther": "{count}人のフレンド",
 
   // Worlds page
-  "worlds.tagPlaceholder": "タグを入力してEnterキーを押す",
+  "worlds.tagPlaceholder": "タグを入力、またはワールドIDを貼り付けてEnterキーを押す",
   "worlds.tagPlaceholderMore": "別のタグを追加…",
   "worlds.removeTag": "タグ {tag} を削除",
   "worlds.addPresets": "定義済みタグを追加",
@@ -903,7 +903,7 @@ const zh: Messages = {
   "group.friendOther": "{count} 位好友",
 
   // Worlds page
-  "worlds.tagPlaceholder": "输入标签并按回车",
+  "worlds.tagPlaceholder": "输入标签或粘贴世界 ID 并按回车",
   "worlds.tagPlaceholderMore": "添加另一个标签…",
   "worlds.removeTag": "移除标签 {tag}",
   "worlds.addPresets": "添加预定义标签",
