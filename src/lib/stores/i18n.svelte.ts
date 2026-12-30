@@ -212,6 +212,7 @@ const en = {
 
   // World dialog
   "world.copyId": "Copy world id",
+  "world.copyAssetUrl": "Copy asset file URL ({platform})",
   "world.editFavorites": "Edit favorites",
   "world.addToFavorites": "Add to favorites",
   "world.createInstance": "Create instance",
@@ -602,6 +603,7 @@ const ja: Messages = {
 
   // World dialog
   "world.copyId": "ワールドIDをコピー",
+  "world.copyAssetUrl": "アセットファイルURLをコピー ({platform})",
   "world.editFavorites": "お気に入りを編集",
   "world.addToFavorites": "お気に入りに追加",
   "world.createInstance": "インスタンスを作成",
@@ -983,6 +985,7 @@ const zh: Messages = {
 
   // World dialog
   "world.copyId": "复制世界 ID",
+  "world.copyAssetUrl": "复制资源文件链接 ({platform})",
   "world.editFavorites": "编辑收藏",
   "world.addToFavorites": "添加到收藏",
   "world.createInstance": "创建实例",

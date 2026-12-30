@@ -77,6 +77,15 @@
         SUPPORTED_PLATFORMS.includes(platform as SupportedPlatform),
     ),
   );
+  const assetUrls = $derived(
+    platformList.flatMap((platform) => {
+      const pkgs = (world?.unityPackages ?? []).filter(
+        (p) => p.platform === platform && p.assetUrl,
+      );
+      const url = pkgs[pkgs.length - 1]?.assetUrl;
+      return url ? [{ platform, url }] : [];
+    }),
+  );
   const publishedDate = $derived(
     formatDate(
       world?.publicationDate && world?.publicationDate !== "none"
@@ -446,6 +455,19 @@
             <Icon icon="mdi:content-copy" width={16} />
           </button>
         {/if}
+        {#each assetUrls as asset (asset.platform)}
+          <button
+            class="copy-id-btn"
+            title={t("world.copyAssetUrl", { platform: asset.platform })}
+            onclick={() => navigator.clipboard.writeText(asset.url)}
+            type="button"
+          >
+            <Icon
+              icon={asset.platform === "android" ? "mdi:android" : "mdi:microsoft-windows"}
+              width={16}
+            />
+          </button>
+        {/each}
         <button
           class="fav-btn"
           class:fav-active={isFavorited}

@@ -90,6 +90,7 @@ export interface WorldSlimInstance {
 
 export interface WorldUnityPackage {
   platform: string;
+  assetUrl?: string;
 }
 
 export interface Notification {
